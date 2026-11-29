@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Portfolio</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="navbar-wrapper">
+      <nav class="navbar">
+        <ul>
+          <li><a href="#Home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#certificates">Certifications</a></li>
+          <li><a href="#portfolio">Portfolio</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="theme-switch">
+          <button id="theme-toggle" type="button">
+            <span id="theme-icon">☀️</span>
+            <span id="theme-label">Light Mode</span>
+          </button>
+        </div>
+      </nav>
+    </header>
+    <header>
+      <main>
+        <section id="Home" class="hero">
+          <h1>Welcome</h1>
+          <p>to dzakwaan portfolio</p>
+        </section>
+        <section id="about" class="container">
+          <h2>About Me</h2>
+          <div class="about-card">
+            <div class="about-image">
+              <img src="assets/dz-2.jpeg" alt="Foto Profil" />
+              <!--blm-->
+            </div>
+            <div class="about-text">
+              <p>
+                Halo,saya seorang designer grafis dan UI/UX yang berfokus pada
+                pembuatan antarmuka modern dan aestetic.
+              </p>
+              <p>
+                Berpengalaman menggunakan berbagai perangkat lunak kreatif untuk
+                menghasilkan karya visual yang kimunikatif.
+              </p>
+            </div>
+          </div>
+        </section>
+        <section id="skills" class="container">
+          <h2>Skills/Applications</h2>
+          <div class="skills-grid">
+            <article class="skill-item">
+              <img src="https://cdn.simpleicons.org/javascript/F7DF1E" alt="JavaScipt" />
+              <p>JavaScript</p>
+            </article>
+            <article class="skill-item">
+              <img src="https://cdn.simpleicons.org/html5/E34F26" alt="HTML" />
+              <p> HTML</p>
+            </article>
+            <article class="skill-item">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS" />
+              <p>CSS</p>
+            </article>
+            <article class="skill-item">
+              <img src="https://cdn.simpleicons.org/figma/F24E1E" alt="Figma" />
+              <p>Figma</p>
+            </article>
+          </div>
+        </section>
+        <section id="certificates" class="container">
+          <h2>Certificates</h2>
+          <div class="certificates-grid">
+            <article class="certificate-item">
+              <img src="assets/certificate-1.jpg" alt="Hour of Code Minecraft" />
+              <p>Hour of Code - Minecraft</p>
+            </article>
+            <article class="certificate-item">
+              <img src="assets/certificate-2.jpg" alt="Hour of AI" />
+              <p>Hour of AI</p>
+            </article>
+            <article class="certificate-item">
+              <img src="assets/certificate-3.jpg" alt="Hour of Code" />
+              <p>Hour of Code</p>
+            </article>
+          </div>
+        </section>
+      </main>
+    <!-- Portfolio Showcase -->
+    <section id="portfolio" class="container">
+      <h2>Portfolio &amp; Designs</h2>
+      <div class="portfolio-showcase">
+       <img id="portfolio-image"src="assets/dark.png"alt="Life Dashboard"/>
+       <p>Life Dashboard merupakan website sederhana yang dirancang untuk membantu pengguna mengatur aktivitas sehari-hari melalui fitur Focus Timer, To-Do List, dan Quick Links.</p>
+       <a href="https://zakwan75m-code.github.io/CodingCamp--16November26-dzakwaan/"
+          class="btn-secondary"
+          target="_blank">
+          Coba Life Dashboard
+        </a>
+      </div>
+    </section>
+ <!-- Form Kontak -->
+  <section id="contact" class="container">
+    <h2>Contact</h2>
+    <form class="contact-form" id="contact-form">
+      <input type="text" name="from_name"placeholder="Nama"required>
+      <input type="email"name="from_email"placeholder="Alamat Email"required>
+      <textarea name="message"rows="5"placeholder="Pesan Anda..."required></textarea>
+      <button type="submit">Kirim Pesan</button>
+    </form>
+  </section>
+  </main>
+<!-- Footer -->
+<footer class="footer">
+ <p>&copy; 2026 Dzakwaan Portfolio | Instagram | LinkedIn | Behance</p>
+</footer>
+  <script>
+    const themeToggle = document.getElementById("theme-toggle");
+    const themeLabel = document.getElementById("theme-label");
+
+    function applyTheme(isLight) {
+      document.body.classList.toggle("light-mode", isLight);
+      document.getElementById("portfolio-image").src = isLight ? "assets/light.png" : "assets/dark.png";
+      document.getElementById("theme-icon").textContent = isLight ? "🌙" : "☀️";
+      themeLabel.textContent = isLight ? "Dark Mode" : "Light Mode";
+
+      localStorage.setItem("theme", isLight ? "light" : "dark");
+    }
+
+    const savedTheme = localStorage.getItem("theme");
+    applyTheme(savedTheme === "light");
+
+    themeToggle.addEventListener("click", function () {
+      const isLight = !document.body.classList.contains("light-mode");
+      applyTheme(isLight);
+    });
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@5/dist/email.min.js"></script>
+  <script>
+    emailjs.init({
+      publicKey: "NAkUTGWjF8YO7-9Qb",
+    });
+
+  const contactForm = document.getElementById("contact-form");
+
+  contactForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    emailjs
+      .sendForm(
+        "service_9q9rs0q",
+        "template_xs2oiq6",
+        this
+      )
+      .then(() => {
+        alert("Pesan berhasil dikirim!");
+        contactForm.reset();
+      })
+      .catch((error) => {
+        alert("Pesan gagal dikirim. Silakan coba lagi.");
+        console.error("EmailJS Error:", error);
+      });
+    });
+  </script>
+  </body>
+</html>
